@@ -1,46 +1,44 @@
-# Hello World Service (FastAPI)
+# Hello World 服务（FastAPI）
 
-A FastAPI-based Python server that exposes the greeting API contract with
-route registration, request/response models, dependency injection, and
-centralized exception handling.
+一个基于 FastAPI 的 Python 服务，提供 greeting API 接口，包含路由注册、请求/响应模型、依赖注入以及统一异常处理。
 
-## Files
+## 文件说明
 
-- `app/main.py` - FastAPI application factory and entrypoint
-- `app/routers/hello.py` - Greeting API routes
-- `app/schemas.py` - Pydantic request/response models
-- `app/services.py` - Business logic service
-- `app/dependencies.py` - Injectable FastAPI dependencies
-- `app/exceptions.py` - Custom exceptions and global handlers
-- `tests/test_api.py` - API tests with `TestClient`
-- `requirements.txt` - Project dependencies
+- `app/main.py` - FastAPI 应用工厂与入口
+- `app/routers/hello.py` - Greeting API 路由
+- `app/schemas.py` - Pydantic 请求/响应模型
+- `app/services.py` - 业务逻辑服务
+- `app/dependencies.py` - 可注入的 FastAPI 依赖
+- `app/exceptions.py` - 自定义异常与全局异常处理
+- `tests/test_api.py` - 使用 `TestClient` 编写的 API 测试
+- `requirements.txt` - 项目依赖
 
-## Installation
+## 安装
 
-Create and activate a virtual environment, then install dependencies:
+创建并激活虚拟环境，然后安装依赖：
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Windows 系统请使用：.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Run the Server
+## 运行服务
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-The API will be available at `http://127.0.0.1:8000`.
+API 将在 `http://127.0.0.1:8000` 提供服务。
 
-## Usage
+## 使用方式
 
-- `GET /` - Service information
-- `GET /health` - Health check
-- `GET /hello?name=FastAPI` - Greeting via query parameter
-- `POST /hello` with JSON body `{"name": "FastAPI"}` - Greeting via request body
+- `GET /` - 服务信息
+- `GET /health` - 健康检查
+- `GET /hello?name=FastAPI` - 通过查询参数获取问候
+- `POST /hello` 并携带 JSON 请求体 `{"name": "FastAPI"}` - 通过请求体获取问候
 
-### Example
+### 示例
 
 ```bash
 curl http://127.0.0.1:8000/hello?name=FastAPI
@@ -50,7 +48,7 @@ curl -X POST http://127.0.0.1:8000/hello -H "Content-Type: application/json" -d 
 # {"message":"Hello, Python!"}
 ```
 
-## Run Tests
+## 运行测试
 
 ```bash
 pytest
